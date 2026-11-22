@@ -2714,29 +2714,28 @@ body { transition: background-color .2s ease, color .2s ease; }
 .player-download-wrap .download-song-btn{width:100%}
 @media(max-width:480px){.download-song-btn{padding:9px 10px;font-size:12px}}
 
+
+
+/* ZXmusic Offline Library */
+.offline-hero{padding:18px;margin:8px 0 18px;border:3px solid var(--border);box-shadow:4px 4px 0 var(--border);border-radius:20px;background:var(--card)}
+.offline-hero-row{display:flex;align-items:center;gap:14px}
+.offline-hero-icon{width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--border);border-radius:16px;background:var(--accent);font-size:24px;flex:none}
+.offline-hero h2{margin:0 0 5px;font-size:20px}.offline-hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.offline-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.offline-stat{padding:12px;border:2px solid var(--border);border-radius:13px;background:var(--input)}.offline-stat strong{display:block;font-size:20px}.offline-stat span{font-size:10px;color:var(--muted);font-weight:700}
+.offline-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}.offline-toolbar h2{font-size:18px;margin:0}
+.offline-clear{border:2px solid var(--border);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--text);font-weight:800}
+.offline-list{display:grid;gap:10px;padding-bottom:95px}
+.offline-item{display:flex;align-items:center;gap:11px;padding:10px;border:2px solid var(--border);border-radius:15px;background:var(--card);box-shadow:2px 2px 0 var(--border);min-width:0}
+.offline-item img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:var(--input);flex:none}
+.offline-item-info{flex:1;min-width:0}.offline-item-info strong,.offline-item-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.offline-item-info strong{font-size:13px}.offline-item-info span{font-size:10px;color:var(--muted);margin-top:4px}
+.offline-item-actions{display:flex;gap:6px}.offline-item-actions button{width:34px;height:34px;border:2px solid var(--border);border-radius:10px;background:var(--accent);color:var(--button-text);font-size:13px}
+.offline-empty{padding:34px 18px;text-align:center;border:2px dashed var(--border);border-radius:16px;background:var(--card);color:var(--muted)}.offline-empty i{font-size:30px;display:block;margin-bottom:12px;color:var(--accent)}
+.bottom-nav{grid-template-columns:repeat(5,1fr)!important}.nav-indicator{width:calc((100% - 32px) / 5)!important}
+@media(max-width:380px){.nav-button span{font-size:7px}.nav-button i{font-size:13px}.bottom-nav{gap:2px;padding:5px}.offline-item{gap:7px}.offline-item img{width:46px;height:46px}}
+
 </style>
 
-<style id="zxmusic-offline-styles">
-.zx-offline-card{margin-bottom:18px}
-.offline-storage-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0}
-.offline-storage-summary>div{display:flex;flex-direction:column;gap:4px;min-width:90px;flex:1}
-.offline-storage-summary strong{font-size:20px;font-weight:900}
-.offline-storage-summary span,.offline-note{font-size:10px;color:var(--muted);line-height:1.5}
-.offline-note{padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
-.offline-song-list{display:flex;flex-direction:column;gap:9px}
-.offline-song{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--border);border-radius:14px;min-width:0}
-.offline-song img{width:48px;height:48px;object-fit:cover;border-radius:10px;background:#222;flex-shrink:0}
-.offline-song-info{flex:1;min-width:0}
-.offline-song-info strong,.offline-song-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.offline-song-info strong{font-size:12px}
-.offline-song-info span{font-size:10px;color:var(--muted);margin-top:4px}
-.offline-song-actions{display:flex;gap:5px;flex-shrink:0}
-.offline-song-actions button{border:1px solid var(--border);border-radius:10px;padding:9px;background:var(--glass-hover);color:inherit;cursor:pointer}
-.offline-song-actions .offline-play{background:var(--accent);color:#fff}
-.offline-song-actions .offline-delete{color:#ff7373}
-.download-song-btn.is-saved{background:#35d98b!important;color:#07150d!important}
-@media(max-width:480px){.offline-song{gap:7px}.offline-song img{width:42px;height:42px}.offline-song-actions button{padding:8px}}
-</style>
 </head>
 
 <body>
@@ -3083,54 +3082,26 @@ body { transition: background-color .2s ease, color .2s ease; }
 
     </main>
 
+    <!-- OFFLINE MUSIC PAGE -->
+    <main class="page" id="page-offline" data-page="offline">
+        <div class="page-head"><div><h1>Musik Offline</h1><p>Lagu tersimpan di perangkat dan bisa diputar tanpa internet.</p></div><span class="page-head-badge">OFFLINE MODE</span></div>
+        <section class="offline-hero">
+            <div class="offline-hero-row">
+                <div class="offline-hero-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                <div><h2>Koleksi Offline</h2><p>Simpan lagu saat online. Koleksi ini disimpan di penyimpanan browser perangkat ini.</p></div>
+            </div>
+            <div class="offline-stats">
+                <div class="offline-stat"><strong id="offlineSongCount">0</strong><span>LAGU TERSIMPAN</span></div>
+                <div class="offline-stat"><strong id="offlineStorageSize">0 MB</strong><span>UKURAN KOLEKSI</span></div>
+            </div>
+        </section>
+        <div class="offline-toolbar"><h2><i class="fa-solid fa-music"></i> Lagu Saya</h2><button class="offline-clear" id="clearOfflineBtn" type="button">Hapus semua</button></div>
+        <div class="offline-list" id="offlineList"><div class="offline-empty"><i class="fa-solid fa-cloud-arrow-down"></i><strong>Belum ada lagu offline</strong><p>Buka Search, lalu tekan tombol download pada lagu untuk menyimpannya di sini.</p></div></div>
+    </main>
+
     <!-- MORE / SETTINGS PAGE -->
     <main class="page" id="page-more" data-page="more">
         <div class="page-head"><div><h1>More</h1><p>Pengaturan tampilan dan kontak owner ZXmusic.</p></div><span class="page-head-badge">SETTINGS</span></div>
-        <style id="zxmusic-feature-menu-styles">
-            .zx-feature-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
-            .zx-feature-tile{position:relative;overflow:hidden;min-width:0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--glass);box-shadow:var(--shadow,0 8px 24px #0002)}
-            .zx-feature-tile:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--feature-accent,var(--accent))}
-            .zx-feature-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--glass-hover);font-size:20px;margin-bottom:12px}
-            .zx-feature-tile h2{font-size:15px;line-height:1.25;margin:0 0 7px;font-weight:900}
-            .zx-feature-tile p{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px}
-            .zx-feature-tile button{width:100%;border:0;border-radius:12px;padding:11px 9px;background:var(--feature-accent,var(--accent));color:#fff;font-weight:800;font-size:11px;cursor:pointer}
-            .zx-feature-download{--feature-accent:#7c5cff}.zx-feature-offline{--feature-accent:#12a889}
-            .zx-offline-card .settings-row{align-items:center}
-            @media(max-width:420px){.zx-feature-menu{grid-template-columns:1fr}.zx-feature-tile{padding:14px}.zx-feature-tile p{max-width:38ch}}
-        </style>
-        <section class="zx-feature-menu" aria-label="Fitur Download Music dan Offline Mode">
-            <article class="zx-feature-tile zx-feature-download">
-                <div class="zx-feature-icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-down"></i></div>
-                <h2>⬇️ Download Music</h2>
-                <p>Unduh lagu favorit saat terhubung ke internet. Gunakan tombol download pada hasil pencarian untuk menyimpannya di browser ini.</p>
-                <button type="button" id="zxGoDownload"><i class="fa-solid fa-magnifying-glass"></i> Cari & Download Lagu</button>
-            </article>
-            <article class="zx-feature-tile zx-feature-offline">
-                <div class="zx-feature-icon" aria-hidden="true"><i class="fa-solid fa-wifi"></i></div>
-                <h2>📴 Offline Mode</h2>
-                <p>Putar kembali lagu yang sudah berhasil tersimpan tanpa koneksi internet. Koleksi tersimpan di browser/perangkat ini.</p>
-                <button type="button" id="zxGoOffline"><i class="fa-solid fa-music"></i> Buka Koleksi Offline</button>
-            </article>
-        </section>
-        <section class="settings-card glass zx-offline-card" id="zxOfflineCollection" aria-label="Koleksi Offline ZXmusic">
-            <div class="settings-row">
-                <div class="settings-info">
-                    <strong><i class="fa-solid fa-music"></i> Koleksi Offline</strong>
-                    <span>Unduh audio saat online, lalu putar tanpa internet. Lagu disimpan di browser ini.</span>
-                </div>
-                <span class="page-head-badge" id="offlineNetworkStatus">Memeriksa...</span>
-            </div>
-            <div class="offline-storage-summary">
-                <div><strong id="offlineSongCount">0</strong><span>Lagu tersimpan</span></div>
-                <div><strong id="offlineStorageSize">0 B</strong><span>Ukuran koleksi</span></div>
-                <button class="settings-btn" id="offlineRefreshBtn" type="button"><i class="fa-solid fa-rotate"></i> Muat ulang</button>
-            </div>
-            <div class="offline-note" id="offlineStatusNote">Lagu yang sudah tersimpan dapat diputar tanpa koneksi internet selama data browser tidak dihapus.</div>
-            <div class="offline-song-list" id="offlineSongList">
-                <div class="history-empty">Memuat koleksi offline...</div>
-            </div>
-        </section>
-
         <section class="theme-center glass" aria-label="Tema tampilan ZXmusic">
             <div class="theme-center-head">
                 <div class="theme-center-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
@@ -3408,8 +3379,111 @@ body { transition: background-color .2s ease, color .2s ease; }
    API CONFIG
 ========================= */
 
-const API_URL =
-    "https://api-faa.my.id/faa/ytplay?query=";
+// Pencarian memakai beberapa instance Invidious resmi-terdaftar sebagai fallback.
+// Jika satu instance memblokir request / sedang offline, coba instance berikutnya.
+const SEARCH_API_BASES = [
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yt.chocolatemoo53.com",
+    "https://invidious.tiekoetter.com"
+];
+
+const DOWNLOAD_API_URL =
+    "https://v2.api-varhad.my.id/download/ytmp3?url=";
+
+function formatSearchDuration(seconds) {
+    const value = Number(seconds);
+    if (!Number.isFinite(value) || value <= 0) return "Durasi tidak diketahui";
+    const minutes = Math.floor(value / 60);
+    const remainder = String(Math.floor(value % 60)).padStart(2, "0");
+    return `${minutes}:${remainder}`;
+}
+
+async function searchWithFallback(query) {
+    const errors = [];
+
+    for (const base of SEARCH_API_BASES) {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+            let response;
+            try {
+                const url = `${base}/api/v1/search?q=${encodeURIComponent(query)}&type=video&page=1`;
+                response = await fetch(url, {
+                    method: "GET",
+                    mode: "cors",
+                    headers: { "Accept": "application/json" },
+                    signal: controller.signal
+                });
+            } finally {
+                clearTimeout(timeoutId);
+            }
+
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+            const payload = await response.json();
+            if (!Array.isArray(payload)) {
+                throw new Error("Format respons pencarian tidak sesuai");
+            }
+
+            const items = payload
+                .filter(entry => entry && entry.videoId && entry.type !== "channel")
+                .map(entry => {
+                    const thumbs = Array.isArray(entry.videoThumbnails)
+                        ? entry.videoThumbnails : [];
+                    const preferredThumb = thumbs.find(t => /maxres|high|medium/i.test(t.quality || ""))
+                        || thumbs[thumbs.length - 1];
+
+                    return {
+                        id: String(entry.videoId),
+                        videoId: String(entry.videoId),
+                        url: `https://www.youtube.com/watch?v=${encodeURIComponent(entry.videoId)}`,
+                        title: entry.title || "Judul tidak tersedia",
+                        author: entry.author || "Artis tidak diketahui",
+                        thumbnail: preferredThumb?.url || "",
+                        duration: Number(entry.lengthSeconds) || 0,
+                        duration_timestamp: formatSearchDuration(entry.lengthSeconds),
+                        sourceApi: base,
+                        mp3: ""
+                    };
+                });
+
+            if (!items.length) throw new Error("Tidak ada hasil video");
+            return items;
+        } catch (error) {
+            errors.push(`${base}: ${error?.message || "gagal"}`);
+            console.warn("Search API gagal:", base, error);
+        }
+    }
+
+    throw new Error("Semua server pencarian gagal. " + errors.join(" | "));
+}
+
+async function resolveVarhadDownload(item) {
+    const videoId = String(item?.id || item?.videoId || "").trim();
+    const videoUrl = String(item?.url || item?.videoUrl || item?.webpage_url || "").trim()
+        || (videoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}` : "");
+
+    if (!videoUrl) {
+        throw new Error("ID atau URL video YouTube tidak tersedia dari hasil pencarian.");
+    }
+
+    const response = await fetch(DOWNLOAD_API_URL + encodeURIComponent(videoUrl));
+    if (!response.ok) throw new Error("Download API HTTP " + response.status);
+
+    const data = await response.json();
+    if (!data?.status || !data?.result?.download) {
+        throw new Error("API Varhad tidak mengembalikan link download.");
+    }
+
+    return {
+        url: data.result.download,
+        title: data.result.title || item.title || "ZXmusic-song",
+        format: data.result.format || "mp3",
+        id: data.result.id || videoId
+    };
+}
 
 
 /* =========================
@@ -4211,55 +4285,17 @@ async function searchMusic() {
 
     try {
 
-        const response =
-            await fetch(
-                API_URL +
-                encodeURIComponent(query)
-            );
+        const items = await searchWithFallback(query);
 
-
-        if (!response.ok) {
-            throw new Error(
-                "HTTP " + response.status
-            );
-        }
-
-
-        const data =
-            await response.json();
-
-
-        if (
-            !data ||
-            !data.status ||
-            !data.result
-        ) {
-
-            throw new Error(
-                "Data lagu tidak ditemukan"
-            );
-
-        }
-
-
-        const item =
-            data.result;
-
-
-        playlist = [item];
-
+        playlist = items;
         currentIndex = -1;
 
-        // Simpan otomatis hasil pencarian ke koleksi riwayat.
-        saveHistory(item);
+        // Simpan hasil pencarian ke riwayat, tanpa menggandakan item yang sama.
+        items.forEach(item => saveHistory(item));
 
-        renderResults(
-            playlist
-        );
+        renderResults(playlist);
 
-        showToast(
-            "Lagu ditemukan & masuk riwayat 🎵"
-        );
+        showToast(`${items.length} hasil ditemukan 🎵`);
 
 
     } catch (error) {
@@ -4287,8 +4323,8 @@ async function searchMusic() {
                 </strong>
 
                 <span>
-                    API tidak merespons atau
-                    lagu tidak ditemukan.
+                    Semua server pencarian gagal diakses.
+                    Coba lagi beberapa saat atau ganti kata kunci.
                 </span>
 
             </div>
@@ -4477,6 +4513,116 @@ function escapeHTML(value) {
 
 
 /* =========================
+   OFFLINE STORAGE (IndexedDB)
+========================= */
+const ZX_OFFLINE_DB = "zxmusic_offline_library_v1";
+const ZX_OFFLINE_STORE = "songs";
+let offlineObjectUrls = new Map();
+
+function openOfflineDB() {
+    return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("Browser ini tidak mendukung IndexedDB."));
+        const request = indexedDB.open(ZX_OFFLINE_DB, 1);
+        request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(ZX_OFFLINE_STORE)) db.createObjectStore(ZX_OFFLINE_STORE, { keyPath: "id" });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("Database offline gagal dibuka."));
+    });
+}
+
+async function offlineDBRequest(mode, action, value) {
+    const db = await openOfflineDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(ZX_OFFLINE_STORE, mode);
+        const store = tx.objectStore(ZX_OFFLINE_STORE);
+        let req;
+        if (action === "put") req = store.put(value);
+        else if (action === "delete") req = store.delete(value);
+        else if (action === "clear") req = store.clear();
+        else req = store.getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("Operasi koleksi offline gagal."));
+        tx.oncomplete = () => db.close();
+        tx.onerror = () => { db.close(); reject(tx.error || new Error("Transaksi penyimpanan gagal.")); };
+    });
+}
+
+async function saveOfflineSong(item, blob, downloadMeta = {}) {
+    if (!blob || !blob.size) throw new Error("Data audio kosong, tidak bisa disimpan offline.");
+    const id = String(item.id || item.videoId || downloadMeta.id || "").trim();
+    if (!id) throw new Error("ID lagu tidak tersedia untuk penyimpanan offline.");
+    await offlineDBRequest("readwrite", "put", {
+        id, title: downloadMeta.title || item.title || "Lagu tanpa judul",
+        artist: item.author || item.artist || "Artis tidak diketahui",
+        thumbnail: item.thumbnail || "", format: downloadMeta.format || "mp3",
+        blob, size: blob.size, savedAt: Date.now(), videoUrl: item.url || ""
+    });
+    await renderOfflineLibrary();
+}
+
+function formatBytes(bytes) {
+    if (!bytes) return "0 MB";
+    const mb = bytes / (1024 * 1024);
+    return mb >= 1 ? `${mb.toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+async function renderOfflineLibrary() {
+    const list = document.getElementById("offlineList");
+    if (!list) return;
+    try {
+        const songs = await offlineDBRequest("readonly", "getAll");
+        const count = document.getElementById("offlineSongCount");
+        const size = document.getElementById("offlineStorageSize");
+        if (count) count.textContent = songs.length;
+        if (size) size.textContent = formatBytes(songs.reduce((sum, song) => sum + (song.size || song.blob?.size || 0), 0));
+        if (!songs.length) {
+            list.innerHTML = '<div class="offline-empty"><i class="fa-solid fa-cloud-arrow-down"></i><strong>Belum ada lagu offline</strong><p>Buka Search, lalu tekan tombol download pada lagu untuk menyimpannya di sini.</p></div>';
+            return;
+        }
+        list.innerHTML = "";
+        songs.sort((a,b) => (b.savedAt || 0) - (a.savedAt || 0)).forEach(song => {
+            const row = document.createElement("article");
+            row.className = "offline-item";
+            row.innerHTML = `<img src="${escapeHTML(song.thumbnail || "")}" alt="Cover" onerror="this.style.visibility='hidden'"><div class="offline-item-info"><strong>${escapeHTML(song.title)}</strong><span>${escapeHTML(song.artist)} • ${formatBytes(song.size)}</span></div><div class="offline-item-actions"><button type="button" class="offline-play" title="Putar offline"><i class="fa-solid fa-play"></i></button><button type="button" class="offline-delete" title="Hapus lagu"><i class="fa-solid fa-trash"></i></button></div>`;
+            row.querySelector(".offline-play").addEventListener("click", async () => {
+                try {
+                    if (offlineObjectUrls.has(song.id)) URL.revokeObjectURL(offlineObjectUrls.get(song.id));
+                    const objectUrl = URL.createObjectURL(song.blob);
+                    offlineObjectUrls.set(song.id, objectUrl);
+                    const audioEl = document.getElementById("audio");
+                    audioEl.src = objectUrl;
+                    audioEl.load();
+                    const offlineItem = { id:song.id, title:song.title, author:song.artist, thumbnail:song.thumbnail, mp3:objectUrl, offlineBlob:song.blob };
+                    playlist = [offlineItem]; currentIndex = 0;
+                    playerCover.src = song.thumbnail || ""; playerTitle.textContent = song.title; playerArtist.textContent = song.artist;
+                    if (typeof playerLargeCover !== "undefined" && playerLargeCover) playerLargeCover.src = song.thumbnail || "";
+                    if (typeof playerMainTitle !== "undefined" && playerMainTitle) playerMainTitle.textContent = song.title;
+                    if (typeof playerMainArtist !== "undefined" && playerMainArtist) playerMainArtist.textContent = song.artist;
+                    showPage("player"); await audioEl.play(); updatePlayIcon(); showToast("Memutar dari koleksi offline");
+                } catch (err) { showToast("Gagal memutar file offline: " + (err.message || "error")); }
+            });
+            row.querySelector(".offline-delete").addEventListener("click", async () => {
+                await offlineDBRequest("readwrite", "delete", song.id);
+                if (offlineObjectUrls.has(song.id)) { URL.revokeObjectURL(offlineObjectUrls.get(song.id)); offlineObjectUrls.delete(song.id); }
+                await renderOfflineLibrary(); showToast("Lagu dihapus dari koleksi offline");
+            });
+            list.appendChild(row);
+        });
+    } catch (error) {
+        list.innerHTML = `<div class="offline-empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Penyimpanan offline tidak tersedia</strong><p>${escapeHTML(error.message || "Periksa browser dan izin penyimpanan.")}</p></div>`;
+    }
+}
+
+const clearOfflineBtn = document.getElementById("clearOfflineBtn");
+if (clearOfflineBtn) clearOfflineBtn.addEventListener("click", async () => {
+    if (!confirm("Hapus semua lagu yang tersimpan offline?")) return;
+    try { await offlineDBRequest("readwrite", "clear"); offlineObjectUrls.forEach(url => URL.revokeObjectURL(url)); offlineObjectUrls.clear(); await renderOfflineLibrary(); showToast("Koleksi offline dibersihkan"); }
+    catch (error) { showToast(error.message || "Gagal menghapus koleksi offline"); }
+});
+
+/* =========================
    DOWNLOAD SONG
 ========================= */
 function safeDownloadName(value) {
@@ -4485,241 +4631,106 @@ function safeDownloadName(value) {
         .replace(/\s+/g, " ").trim().slice(0, 120) || "ZXmusic-song";
 }
 
-const ZX_OFFLINE_DB = "zxmusic_offline_db";
-const ZX_OFFLINE_STORE = "songs";
-let zxOfflineDbPromise = null;
-let offlineObjectUrls = new Map();
-
-function openOfflineDB() {
-    if (zxOfflineDbPromise) return zxOfflineDbPromise;
-    zxOfflineDbPromise = new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-            reject(new Error("IndexedDB tidak didukung browser ini."));
-            return;
-        }
-        const request = indexedDB.open(ZX_OFFLINE_DB, 1);
-        request.onupgradeneeded = () => {
-            const db = request.result;
-            if (!db.objectStoreNames.contains(ZX_OFFLINE_STORE)) {
-                const store = db.createObjectStore(ZX_OFFLINE_STORE, { keyPath: "id" });
-                store.createIndex("savedAt", "savedAt", { unique: false });
-            }
-        };
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error || new Error("Gagal membuka database offline."));
-    });
-    return zxOfflineDbPromise;
-}
-
-async function offlineDbRequest(mode, operation) {
-    const db = await openOfflineDB();
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(ZX_OFFLINE_STORE, mode);
-        const store = tx.objectStore(ZX_OFFLINE_STORE);
-        let req;
-        try { req = operation(store); } catch (err) { reject(err); return; }
-        tx.oncomplete = () => resolve(req ? req.result : undefined);
-        tx.onerror = () => reject(tx.error || new Error("Operasi penyimpanan gagal."));
-        tx.onabort = () => reject(tx.error || new Error("Operasi penyimpanan dibatalkan."));
-    });
-}
-
-function offlineSongId(item) {
-    return String(item && (item.videoId || item.id || item.mp3) || "").trim();
-}
-
-async function getOfflineSongs() {
-    const items = await offlineDbRequest("readonly", store => store.getAll());
-    return (items || []).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-}
-
-function formatBytes(bytes) {
-    if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
-    const units = ["B", "KB", "MB", "GB"];
-    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-    return `${(bytes / Math.pow(1024, i)).toFixed(i ? 1 : 0)} ${units[i]}`;
-}
-
-async function renderOfflineSongs() {
-    const list = document.getElementById("offlineSongList");
-    const count = document.getElementById("offlineSongCount");
-    const size = document.getElementById("offlineStorageSize");
-    if (!list || !count || !size) return;
-    try {
-        const songs = await getOfflineSongs();
-        count.textContent = String(songs.length);
-        size.textContent = formatBytes(songs.reduce((sum, song) => sum + (song.blob ? song.blob.size : 0), 0));
-        if (!songs.length) {
-            list.innerHTML = '<div class="history-empty">Belum ada lagu offline. Cari lagu saat online, lalu tekan tombol unduh.</div>';
-            return;
-        }
-        list.innerHTML = "";
-        songs.forEach(song => {
-            const row = document.createElement("div");
-            row.className = "offline-song";
-            const img = document.createElement("img");
-            img.src = song.thumbnail || "";
-            img.alt = "Cover";
-            img.onerror = () => { img.style.visibility = "hidden"; };
-            const info = document.createElement("div");
-            info.className = "offline-song-info";
-            const title = document.createElement("strong");
-            title.textContent = song.title || "Unknown Title";
-            const meta = document.createElement("span");
-            meta.textContent = `${song.author || "Unknown Artist"} • ${formatBytes(song.blob ? song.blob.size : 0)}`;
-            info.append(title, meta);
-            const actions = document.createElement("div");
-            actions.className = "offline-song-actions";
-            const play = document.createElement("button");
-            play.type = "button";
-            play.className = "offline-play";
-            play.title = "Putar offline";
-            play.setAttribute("aria-label", "Putar offline");
-            play.innerHTML = '<i class="fa-solid fa-play"></i>';
-            play.addEventListener("click", () => playOfflineSong(song));
-            const del = document.createElement("button");
-            del.type = "button";
-            del.className = "offline-delete";
-            del.title = "Hapus dari musik offline";
-            del.setAttribute("aria-label", "Hapus lagu offline");
-            del.innerHTML = '<i class="fa-solid fa-trash"></i>';
-            del.addEventListener("click", async () => {
-                if (!confirm(`Hapus "${song.title || "lagu ini"}" dari Musik Offline?`)) return;
-                try {
-                    await offlineDbRequest("readwrite", store => store.delete(song.id));
-                    const oldUrl = offlineObjectUrls.get(song.id);
-                    if (oldUrl) { URL.revokeObjectURL(oldUrl); offlineObjectUrls.delete(song.id); }
-                    await renderOfflineSongs();
-                    showToast("Lagu dihapus dari Musik Offline.");
-                } catch (err) { showToast("Gagal menghapus lagu."); }
-            });
-            actions.append(play, del);
-            row.append(img, info, actions);
-            list.appendChild(row);
-        });
-    } catch (error) {
-        list.innerHTML = '<div class="history-empty">Penyimpanan offline tidak tersedia di browser ini. Buka lewat HTTPS dan coba lagi.</div>';
-        count.textContent = "—";
-        size.textContent = "—";
-    }
-}
-
-async function playOfflineSong(song) {
-    if (!song || !song.blob) { showToast("File audio offline tidak ditemukan."); return; }
-    let url = offlineObjectUrls.get(song.id);
-    if (!url) {
-        url = URL.createObjectURL(song.blob);
-        offlineObjectUrls.set(song.id, url);
-    }
-    audio.src = url;
-    audio.load();
-    playerCover.src = song.thumbnail || "";
-    playerTitle.textContent = song.title || "Unknown Title";
-    playerArtist.textContent = `${song.author || "Unknown Artist"} • Offline`;
-    if (typeof updatePlayerCenter === "function") updatePlayerCenter({
-        title: song.title || "Unknown Title",
-        author: `${song.author || "Unknown Artist"} • Offline`,
-        thumbnail: song.thumbnail || ""
-    });
-    player.style.display = "block";
-    try {
-        await audio.play();
-        updatePlayIcon();
-        showToast("Memutar lagu offline 🎧");
-    } catch (err) {
-        showToast("Tekan Play untuk memulai lagu offline.");
-    }
-}
-
 async function downloadSong(item, button) {
-    if (!item || !item.mp3) {
-        showToast("URL audio lagu tidak tersedia.");
+    if (!item) {
+        showToast("Data lagu tidak tersedia.");
         return;
     }
+
     const originalHTML = button ? button.innerHTML : "";
+    let downloadUrl = "";
+    let downloadMeta = null;
+
     if (button) {
         button.disabled = true;
-        button.classList.remove("is-done", "is-saved");
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengunduh...</span>';
+        button.classList.remove("is-done");
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menghubungkan...</span>';
     }
-    showToast("Mengunduh audio dan menyimpan ke Musik Offline...");
+
     try {
-        const id = offlineSongId(item);
-        if (!id) throw new Error("ID lagu tidak tersedia.");
-        const existing = await offlineDbRequest("readonly", store => store.get(id));
-        if (existing && existing.blob) {
-            if (button) button.innerHTML = '<i class="fa-solid fa-check"></i><span>Tersimpan</span>';
-            showToast("Lagu sudah tersimpan di Musik Offline ✓");
-            return;
+        // Tahap 1: minta URL audio dari API Varhad.
+        showToast("Menghubungkan ke API download...");
+        try {
+            downloadMeta = await resolveVarhadDownload(item);
+            downloadUrl = downloadMeta.url;
+        } catch (apiError) {
+            console.error("Varhad API request failed:", apiError);
+            if (apiError instanceof TypeError || /fetch|network|cors/i.test(apiError.message || "")) {
+                throw new Error("API Varhad tidak dapat diakses dari browser (kemungkinan CORS, jaringan, atau server). Coba buka ZXmusic melalui HTTPS. Jika tetap gagal, diperlukan proxy backend.");
+            }
+            throw new Error("API Varhad gagal: " + (apiError.message || "respons tidak valid"));
         }
-        const response = await fetch(item.mp3, { mode: "cors", cache: "no-store" });
-        if (!response.ok) throw new Error(`Sumber audio merespons ${response.status}`);
-        const blob = await response.blob();
-        if (!blob.size) throw new Error("File audio kosong.");
-        const record = {
-            id,
-            title: item.title || "Unknown Title",
-            author: item.author || "Unknown Artist",
-            thumbnail: item.thumbnail || "",
-            duration: item.duration_timestamp || item.duration || "",
-            sourceUrl: item.mp3,
-            mimeType: blob.type || "audio/mpeg",
-            blob,
-            savedAt: Date.now()
-        };
-        await offlineDbRequest("readwrite", store => store.put(record));
-        await renderOfflineSongs();
-        if (button) {
-            button.classList.add("is-saved", "is-done");
-            button.innerHTML = '<i class="fa-solid fa-check"></i><span>Tersimpan</span>';
+
+        const filename = safeDownloadName(downloadMeta.title || item.title) + "." +
+            (downloadMeta.format || "mp3").replace(/[^a-z0-9]/gi, "");
+
+        if (button) button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengunduh...</span>';
+        showToast("Link audio ditemukan. Mengunduh...");
+
+        // Tahap 2: coba ambil Blob untuk menyimpan lagu ke IndexedDB.
+        try {
+            const response = await fetch(downloadUrl, { method: "GET", mode: "cors" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+
+            const blob = await response.blob();
+            if (!blob.size) throw new Error("File audio kosong.");
+
+            await saveOfflineSong(item, blob, downloadMeta);
+
+            const objectURL = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = objectURL;
+            link.download = filename;
+            link.rel = "noopener";
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(objectURL), 30000);
+
+            if (button) {
+                button.classList.add("is-done");
+                button.innerHTML = '<i class="fa-solid fa-check"></i><span>Tersimpan</span>';
+            }
+            showToast("Download selesai dan lagu tersimpan untuk Offline.");
+        } catch (blobError) {
+            // Browser bisa mengunduh tautan lintas domain lewat navigasi,
+            // meskipun JavaScript tidak diizinkan membaca responsnya karena CORS.
+            console.warn("Blob/CORS download failed; trying direct download:", blobError);
+
+            const link = document.createElement("a");
+            link.href = downloadUrl;
+            link.download = filename;
+            link.rel = "noopener noreferrer";
+            link.target = "_blank";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            if (button) {
+                button.classList.add("is-done");
+                button.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i><span>Buka link</span>';
+            }
+            showToast("Link download dibuka. Browser membatasi akses file (CORS), jadi lagu belum masuk koleksi Offline.");
         }
-        showToast("Lagu tersimpan! Sekarang bisa diputar offline ✓");
     } catch (error) {
-        console.error("ZXmusic Offline download error:", error);
-        if (button) button.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Gagal</span>';
-        const message = /Failed to fetch|NetworkError|fetch/i.test(String(error)) ?
-            "Unduhan gagal: sumber audio memblokir akses browser (CORS) atau koneksi terputus." :
-            (error && error.message ? error.message : "Unduhan gagal.");
-        showToast(message);
+        console.error("ZXmusic download error:", error);
+        if (button) button.innerHTML = originalHTML;
+        showToast(error?.message || "Download gagal. Periksa koneksi atau server API.");
     } finally {
         if (button) {
             button.disabled = false;
-            button.title = "Simpan untuk diputar offline";
-            setTimeout(() => {
-                if (!button.isConnected || button.classList.contains("is-saved")) return;
-                button.innerHTML = originalHTML;
-                button.classList.remove("is-done");
-            }, 3500);
+            button.title = "Download melalui API Varhad";
+            if (!button.classList.contains("is-done")) {
+                setTimeout(() => {
+                    if (button.isConnected && !button.classList.contains("is-done")) {
+                        button.innerHTML = originalHTML;
+                    }
+                }, 2500);
+            }
         }
     }
 }
-
-const offlineRefreshBtn = document.getElementById("offlineRefreshBtn");
-if (offlineRefreshBtn) offlineRefreshBtn.addEventListener("click", renderOfflineSongs);
-function updateOfflineNetworkStatus() {
-    const el = document.getElementById("offlineNetworkStatus");
-    if (!el) return;
-    el.textContent = navigator.onLine ? "ONLINE" : "OFFLINE";
-    el.style.color = navigator.onLine ? "#22c55e" : "#ff7373";
-    const note = document.getElementById("offlineStatusNote");
-    if (note) note.textContent = navigator.onLine
-        ? "Online: unduh lagu ke IndexedDB. Lagu tersimpan bisa diputar saat offline."
-        : "Offline: lagu tersimpan tetap bisa diputar. Pencarian dan unduhan baru memerlukan koneksi.";
-}
-window.addEventListener("online", updateOfflineNetworkStatus);
-window.addEventListener("offline", updateOfflineNetworkStatus);
-updateOfflineNetworkStatus();
-renderOfflineSongs();
-
-// On HTTPS GitHub Pages, cache the app shell for reopening the interface offline.
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => {
-            console.warn("ZXmusic offline app shell registration failed:", err);
-        });
-    }, { once: true });
-}
-
 if (playerDownloadBtn) {
     playerDownloadBtn.addEventListener("click", () => {
         if (currentIndex >= 0 && playlist[currentIndex]) {
@@ -4734,97 +4745,46 @@ if (playerDownloadBtn) {
    PLAY SONG
 ========================= */
 
-function playSong(index) {
-
-    if (
-        index < 0 ||
-        index >= playlist.length
-    ) {
-
-        showToast(
-            "Lagu tidak tersedia."
-        );
-
+async function playSong(index) {
+    if (index < 0 || index >= playlist.length) {
+        showToast("Lagu tidak tersedia.");
         return;
     }
 
+    const item = playlist[index];
+    currentIndex = index;
 
-    const item =
-        playlist[index];
-
-
-    if (!item.mp3) {
-
-        showToast(
-            "URL audio tidak tersedia."
-        );
-
-        return;
-    }
-
-
-    currentIndex =
-        index;
-
-
-    playerCover.src =
-        item.thumbnail || "";
-
-
-    playerTitle.textContent =
-        item.title ||
-        "Unknown Title";
-
-
-    playerArtist.textContent =
-        item.author ||
-        "Unknown Artist";
-
+    playerCover.src = item.thumbnail || "";
+    playerTitle.textContent = item.title || "Unknown Title";
+    playerArtist.textContent = item.author || "Unknown Artist";
     updatePlayerCenter(item);
-
-
-    // Jika item yang dipilih sudah diunduh, gunakan Blob lokal dari IndexedDB.
-    // Bila belum tersimpan, gunakan URL streaming seperti sebelumnya.
-    (async () => {
-        try {
-            const id = offlineSongId(item);
-            if (id) {
-                const saved = await offlineDbRequest("readonly", store => store.get(id));
-                if (saved && saved.blob) {
-                    let localUrl = offlineObjectUrls.get(id);
-                    if (!localUrl) {
-                        localUrl = URL.createObjectURL(saved.blob);
-                        offlineObjectUrls.set(id, localUrl);
-                    }
-                    audio.src = localUrl;
-                } else {
-                    audio.src = item.mp3;
-                }
-            } else {
-                audio.src = item.mp3;
-            }
-        } catch (_) {
-            audio.src = item.mp3;
-        }
-        audio.load();
-        if (audio.paused) {
-            audio.play().then(() => {
-                updatePlayIcon();
-            }).catch(() => {});
-        }
-    })();
-
-
-    player.style.display =
-        "block";
-
-
-    // Pemutaran dimulai setelah pemeriksaan apakah lagu tersimpan secara offline.
-    showToast("Memuat lagu...");
-
-
+    player.style.display = "block";
     scrollPlayerIntoView();
 
+    try {
+        showToast("Menyiapkan audio...");
+        let audioUrl = item.mp3;
+
+        // Hasil pencarian menyediakan videoId, sedangkan audio di-resolve
+        // melalui endpoint downloader yang telah dikonfigurasi.
+        if (!audioUrl) {
+            const resolved = await resolveVarhadDownload(item);
+            audioUrl = resolved.url;
+            item.mp3 = audioUrl;
+            if (resolved.title) item.title = resolved.title;
+        }
+
+        audio.src = audioUrl;
+        audio.load();
+
+        await audio.play();
+        updatePlayIcon();
+        showToast("Memutar • " + (item.title || "Music"));
+    } catch (error) {
+        console.error("Playback error:", error);
+        updatePlayIcon();
+        showToast(error?.message || "Audio gagal diputar. Coba lagu lain.");
+    }
 }
 
 
@@ -5334,7 +5294,7 @@ function moveNavIndicator(index) {
 }
 
 
-const pageMap = { home:"page-home", search:"page-search", player:"page-player", history:"page-history", more:"page-more" };
+const pageMap = { home:"page-home", search:"page-search", player:"page-player", history:"page-history", offline:"page-offline", more:"page-more" };
 let currentPage = "home";
 
 function showPage(pageName, updateUrl = true) {
@@ -5347,20 +5307,9 @@ function showPage(pageName, updateUrl = true) {
     if (activeButton) moveNavIndicator(Number(activeButton.dataset.index));
     currentPage = pageName;
     if (updateUrl) history.replaceState(null, "", `#${pageName}`);
+    if (pageName === "offline") renderOfflineLibrary();
     window.scrollTo({top:0, behavior:"smooth"});
 }
-
-const zxGoDownloadButton = document.getElementById("zxGoDownload");
-if (zxGoDownloadButton) zxGoDownloadButton.addEventListener("click", () => {
-    showPage("search");
-    setTimeout(() => document.getElementById("searchInput")?.focus(), 250);
-});
-const zxGoOfflineButton = document.getElementById("zxGoOffline");
-if (zxGoOfflineButton) zxGoOfflineButton.addEventListener("click", () => {
-    const collection = document.getElementById("zxOfflineCollection");
-    collection?.scrollIntoView({behavior:"smooth", block:"start"});
-    document.getElementById("offlineSongList")?.focus?.({preventScroll:true});
-});
 
 navButtons.forEach(button => {
     button.addEventListener("click", () => showPage(button.dataset.action));
@@ -5370,6 +5319,8 @@ window.addEventListener("hashchange", () => {
     const hash = location.hash.replace("#", "");
     if (pageMap[hash]) showPage(hash, false);
 });
+
+renderOfflineLibrary();
 
 
 /* =========================================================
