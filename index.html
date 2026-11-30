@@ -2734,6 +2734,57 @@ body { transition: background-color .2s ease, color .2s ease; }
 .bottom-nav{grid-template-columns:repeat(5,1fr)!important}.nav-indicator{width:calc((100% - 32px) / 5)!important}
 @media(max-width:380px){.nav-button span{font-size:7px}.nav-button i{font-size:13px}.bottom-nav{gap:2px;padding:5px}.offline-item{gap:7px}.offline-item img{width:46px;height:46px}}
 
+
+/* =========================================================
+   ZXmusic Phase 3 — Smart Features HUD (additive layer)
+========================================================= */
+.zx-smart-hub{display:grid;gap:16px;margin:18px 0 28px}
+.zx-smart-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zx-smart-heading h2,.zx-module-head h3{margin:0;font-weight:950;letter-spacing:-.4px}
+.zx-smart-heading p,.zx-module-head p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.zx-smart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.zx-metric{padding:13px;border:2px solid var(--border);border-radius:14px;background:var(--card);box-shadow:3px 3px 0 var(--border);min-width:0}
+.zx-metric strong{display:block;font-size:clamp(19px,4vw,27px);font-weight:950;overflow-wrap:anywhere}
+.zx-metric span{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.zx-module{padding:15px;border:2px solid var(--border);border-radius:17px;background:var(--card);box-shadow:4px 4px 0 var(--border);min-width:0}
+.zx-module-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.zx-module-head h3{font-size:16px}
+.zx-module-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border:2px solid var(--border);border-radius:10px;background:var(--accent);color:var(--button-text)}
+.zx-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zx-field{display:grid;gap:6px;min-width:0}
+.zx-field label,.zx-label{font-size:10px;font-weight:900;color:var(--muted)}
+.zx-field input,.zx-field select,.zx-field textarea,.zx-input{width:100%;min-width:0;padding:11px 12px;border:2px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font:inherit;font-size:12px;outline:none}
+.zx-field textarea{min-height:88px;resize:vertical}
+.zx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zx-btn{min-height:38px;padding:9px 12px;border:2px solid var(--border);border-radius:10px;background:var(--accent);color:var(--button-text);font-size:11px;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 var(--border)}
+.zx-btn.secondary{background:var(--surface);color:var(--text)}
+.zx-btn:active{transform:translate(2px,2px);box-shadow:none}
+.zx-list{display:grid;gap:8px;margin-top:10px}
+.zx-list-row{display:flex;align-items:center;gap:9px;padding:9px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface);min-width:0}
+.zx-list-row img{width:42px;height:42px;flex:none;object-fit:cover;border-radius:8px;background:var(--input)}
+.zx-list-info{flex:1;min-width:0}
+.zx-list-info strong,.zx-list-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zx-list-info strong{font-size:11px}.zx-list-info small{margin-top:3px;color:var(--muted);font-size:9px}
+.zx-empty{padding:15px;border:1.5px dashed var(--border);border-radius:11px;color:var(--muted);font-size:11px;text-align:center}
+.zx-lyrics{max-height:290px;overflow:auto;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--surface);text-align:center}
+.zx-lyrics-line{padding:6px 4px;color:var(--muted);font-size:13px;font-weight:800;line-height:1.5;transition:.2s}
+.zx-lyrics-line.active{color:var(--accent);font-size:16px;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+.zx-timer-display{font-size:clamp(25px,6vw,36px);font-weight:950;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.zx-range-row{display:grid;grid-template-columns:70px minmax(0,1fr) 36px;gap:8px;align-items:center;margin:10px 0;font-size:10px;font-weight:800}
+.zx-range-row input{width:100%;accent-color:var(--accent)}
+.zx-visualizer{display:block;width:100%;height:115px;border:2px solid var(--border);border-radius:12px;background:var(--surface)}
+.zx-mini-player{position:fixed;z-index:990;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),520px);display:none;align-items:center;gap:9px;padding:8px 10px;border:2px solid var(--border);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--border)}
+.zx-mini-player.visible{display:flex}
+.zx-mini-player img{width:38px;height:38px;object-fit:cover;border-radius:8px;background:var(--input);flex:none}
+.zx-mini-info{flex:1;min-width:0}.zx-mini-info strong,.zx-mini-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zx-mini-info strong{font-size:11px}.zx-mini-info span{font-size:9px;color:var(--muted);margin-top:2px}
+.zx-mini-player button{width:34px;height:34px;border:2px solid var(--border);border-radius:9px;background:var(--accent);color:var(--button-text);flex:none}
+.zx-theme-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;padding:10px;border:2px dashed var(--border);border-radius:12px}
+.zx-theme-swatch{height:52px;border-radius:9px;border:2px solid var(--border);background:linear-gradient(120deg,var(--sw1),var(--sw2),var(--sw3))}
+.zx-note{margin:9px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
+.zx-switch{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800}.zx-switch input{accent-color:var(--accent);width:17px;height:17px}
+@media(max-width:650px){.zx-smart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zx-module-grid{grid-template-columns:1fr}.zx-module{padding:12px}.zx-mini-player{bottom:calc(82px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){.zx-smart-hub{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.zx-smart-heading,.zx-smart-grid{grid-column:1/-1}.zx-module.wide{grid-column:1/-1}.zx-mini-player{left:auto;right:24px;bottom:24px;transform:none}}
+
 </style>
 
 </head>
@@ -3068,6 +3119,7 @@ body { transition: background-color .2s ease, color .2s ease; }
             </div>
         </div>
 
+        <div class="zx-field" style="margin:0 0 12px"><label for="zxHistoryFilter">Cari dalam riwayat</label><input id="zxHistoryFilter" type="search" placeholder="Filter judul atau artis..."></div>
         <div
             id="historyList"
             class="history-list">
@@ -3133,6 +3185,101 @@ body { transition: background-color .2s ease, color .2s ease; }
             </div>
         </section>
 
+
+        <!-- ZXmusic Phase 3 Smart Features: additive modules; legacy sections remain below. -->
+        <section class="zx-smart-hub" id="zxSmartHub" aria-label="ZXmusic Smart Features">
+            <div class="zx-smart-heading">
+                <div><h2>Smart Music Center</h2><p>Kelola koleksi, aktivitas, lirik, dan alat pemutar dalam satu workspace.</p></div>
+                <button class="zx-btn secondary" type="button" onclick="showPage('offline')"><i class="fa-solid fa-cloud-arrow-down"></i> Koleksi Offline</button>
+            </div>
+            <div class="zx-smart-grid">
+                <div class="zx-metric"><strong id="zxStatPlays">0</strong><span>Total pemutaran</span></div>
+                <div class="zx-metric"><strong id="zxStatTime">0m</strong><span>Waktu mendengarkan</span></div>
+                <div class="zx-metric"><strong id="zxStatFavorites">0</strong><span>Favorit</span></div>
+                <div class="zx-metric"><strong id="zxStatPlaylists">0</strong><span>Playlist</span></div>
+            </div>
+
+            <section class="zx-module" id="zxLibraryModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-book-open"></i> Smart Library</h3><p>Favorit, playlist buatan sendiri, dan impor/ekspor koleksi.</p></div><span class="zx-module-icon"><i class="fa-solid fa-heart"></i></span></div>
+                <div class="zx-actions">
+                    <button class="zx-btn" id="zxFavoriteCurrent" type="button"><i class="fa-solid fa-heart"></i> Favoritkan lagu aktif</button>
+                    <button class="zx-btn secondary" id="zxAddCurrentToPlaylist" type="button"><i class="fa-solid fa-plus"></i> Tambah ke playlist</button>
+                </div>
+                <div class="zx-module-grid" style="margin-top:12px">
+                    <div class="zx-field"><label for="zxPlaylistName">Nama playlist baru</label><input id="zxPlaylistName" maxlength="48" placeholder="Contoh: Chill Mix"></div>
+                    <div class="zx-field"><label>&nbsp;</label><button class="zx-btn" id="zxCreatePlaylist" type="button">Buat playlist</button></div>
+                </div>
+                <div class="zx-list" id="zxPlaylistList"><div class="zx-empty">Belum ada playlist kustom.</div></div>
+                <div class="zx-module-head" style="margin:16px 0 8px"><div><h3>Favorite Songs</h3><p>Koleksi lagu yang kamu tandai.</p></div></div>
+                <div class="zx-list" id="zxFavoriteList"><div class="zx-empty">Belum ada lagu favorit.</div></div>
+                <div class="zx-actions">
+                    <button class="zx-btn secondary" id="zxExportLibrary" type="button"><i class="fa-solid fa-file-export"></i> Export playlist</button>
+                    <button class="zx-btn secondary" id="zxImportLibraryBtn" type="button"><i class="fa-solid fa-file-import"></i> Import JSON</button>
+                    <input id="zxImportLibraryFile" type="file" accept="application/json,.json" hidden>
+                </div>
+            </section>
+
+            <section class="zx-module" id="zxLocalScannerModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-folder-music"></i> Local Music Scanner</h3><p>Pilih file audio dari perangkat. File pilihan dapat disimpan ke koleksi offline.</p></div><span class="zx-module-icon"><i class="fa-solid fa-mobile-screen"></i></span></div>
+                <div class="zx-field"><label for="zxLocalFiles">Pilih satu atau beberapa file audio</label><input id="zxLocalFiles" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac,.flac" multiple></div>
+                <p class="zx-note">Pemindaian dilakukan hanya pada file yang kamu pilih. File yang disimpan akan memakai ruang penyimpanan browser perangkat ini.</p>
+                <div class="zx-list" id="zxLocalFileList"><div class="zx-empty">Belum ada file lokal yang dipilih.</div></div>
+            </section>
+
+            <section class="zx-module" id="zxSmartPlayerModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-sliders"></i> Smart Player Tools</h3><p>Pengaturan pemutaran, timer, dan kontrol mini.</p></div><span class="zx-module-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span></div>
+                <div class="zx-module-grid">
+                    <div class="zx-field"><label for="zxPlaybackSpeed">Playback speed</label><select id="zxPlaybackSpeed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0× Normal</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2.0×</option></select></div>
+                    <div class="zx-field"><label>Perilaku pemutaran</label><label class="zx-switch"><input id="zxAutoNext" type="checkbox" checked> Auto Play Next</label><label class="zx-switch"><input id="zxRememberPosition" type="checkbox" checked> Ingat posisi terakhir</label></div>
+                </div>
+                <div class="zx-module-head" style="margin:16px 0 8px"><div><h3>Sleep Timer</h3><p>Hentikan musik setelah durasi atau setelah lagu selesai.</p></div></div>
+                <div class="zx-timer-display" id="zxTimerDisplay">OFF</div>
+                <div class="zx-actions">
+                    <button class="zx-btn secondary zx-timer-preset" data-minutes="5" type="button">5 mnt</button><button class="zx-btn secondary zx-timer-preset" data-minutes="10" type="button">10 mnt</button><button class="zx-btn secondary zx-timer-preset" data-minutes="15" type="button">15 mnt</button><button class="zx-btn secondary zx-timer-preset" data-minutes="30" type="button">30 mnt</button><button class="zx-btn secondary zx-timer-preset" data-minutes="60" type="button">60 mnt</button><button class="zx-btn secondary" id="zxTimerEndTrack" type="button">Akhiri lagu</button><button class="zx-btn" id="zxTimerCancel" type="button">Batalkan timer</button>
+                </div>
+                <p class="zx-note" id="zxTimerNote">Timer berjalan selama halaman ZXmusic tetap aktif. Browser/OS dapat menghentikan timer ketika aplikasi ditutup paksa.</p>
+            </section>
+
+            <section class="zx-module" id="zxLyricsModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-microphone-lines"></i> Lyrics Studio</h3><p>Impor file LRC agar baris lirik mengikuti timestamp lagu.</p></div><span class="zx-module-icon"><i class="fa-solid fa-align-center"></i></span></div>
+                <div class="zx-field"><label for="zxLyricsFile">Import file .LRC untuk lagu aktif</label><input id="zxLyricsFile" type="file" accept=".lrc,text/plain"></div>
+                <div class="zx-actions"><button class="zx-btn secondary" id="zxLyricsOffsetMinus" type="button">− 0.5s</button><button class="zx-btn secondary" id="zxLyricsOffsetPlus" type="button">+ 0.5s</button><button class="zx-btn secondary" id="zxLyricsClear" type="button">Hapus lirik lagu ini</button></div>
+                <div class="zx-lyrics" id="zxLyricsDisplay" style="margin-top:12px"><div class="zx-empty">Pilih lagu lalu impor file LRC.</div></div>
+            </section>
+
+            <section class="zx-module" id="zxAudioFxModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-wave-square"></i> Audio FX & Visualizer</h3><p>Preset kontrol pemutaran dan visual responsif ringan.</p></div><span class="zx-module-icon"><i class="fa-solid fa-chart-simple"></i></span></div>
+                <div class="zx-field"><label for="zxFxPreset">Audio preset</label><select id="zxFxPreset"><option value="normal">Normal</option><option value="soft">Soft Listening</option><option value="night">Night Listening</option><option value="speed">Speed Focus</option></select></div>
+                <div class="zx-range-row"><span>Bass</span><input id="zxEqBass" type="range" min="-10" max="10" value="0"><output id="zxEqBassValue">0 dB</output></div>
+                <div class="zx-range-row"><span>Mid</span><input id="zxEqMid" type="range" min="-10" max="10" value="0"><output id="zxEqMidValue">0 dB</output></div>
+                <div class="zx-range-row"><span>Treble</span><input id="zxEqTreble" type="range" min="-10" max="10" value="0"><output id="zxEqTrebleValue">0 dB</output></div>
+                <p class="zx-note" id="zxFxStatus">Preset ini mengatur karakter pemutaran yang didukung browser. Equalizer DSP bass/treble untuk stream eksternal bergantung pada dukungan CORS dan tidak dipaksakan agar audio tidak menjadi senyap.</p>
+                <canvas class="zx-visualizer" id="zxVisualizer" width="640" height="160" aria-label="Visual pemutaran audio"></canvas>
+                <p class="zx-note">Visualizer ini merupakan animasi status pemutaran yang ringan, bukan pembacaan spektrum frekuensi audio.</p>
+            </section>
+
+            <section class="zx-module wide" id="zxStatisticsModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-chart-line"></i> Music Statistics</h3><p>Statistik lokal berdasarkan sesi lagu yang benar-benar diputar.</p></div><span class="zx-module-icon"><i class="fa-solid fa-chart-pie"></i></span></div>
+                <div class="zx-module-grid">
+                    <div><div class="zx-label">Top Tracks</div><div class="zx-list" id="zxTopTracks"><div class="zx-empty">Belum ada statistik pemutaran.</div></div></div>
+                    <div><div class="zx-label">Aktivitas 7 hari terakhir</div><div class="zx-list" id="zxWeeklyStats"><div class="zx-empty">Belum ada data mingguan.</div></div></div>
+                </div>
+                <div class="zx-actions"><button class="zx-btn secondary" id="zxResetStats" type="button">Reset statistik</button><button class="zx-btn secondary" id="zxRefreshStats" type="button">Refresh statistik</button></div>
+            </section>
+
+            <section class="zx-module wide" id="zxThemePreviewModule">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-palette"></i> Theme HUD Preview</h3><p>Pratinjau warna tema tanpa mengubah tema aktif sampai tombol Terapkan dipilih.</p></div><span class="zx-module-icon"><i class="fa-solid fa-eye"></i></span></div>
+                <div class="zx-module-grid"><div class="zx-field"><label for="zxThemePreviewSelect">Pilih tema untuk pratinjau</label><select id="zxThemePreviewSelect"></select></div><div class="zx-theme-preview"><div class="zx-theme-swatch" id="zxThemeSwatch" style="--sw1:#ffe34f;--sw2:#f05aa9;--sw3:#2ed3e6"></div><div><strong id="zxThemePreviewName">Retro Pop</strong><p class="zx-note" id="zxThemePreviewDescription">Y2K, colorful, brutalist</p><button class="zx-btn" id="zxThemeApply" type="button">Terapkan tema</button></div></div></div>
+            </section>
+
+            <section class="zx-module wide" id="zxStorageManager">
+                <div class="zx-module-head"><div><h3><i class="fa-solid fa-database"></i> Storage Manager</h3><p>Ringkasan koleksi offline dan ruang penyimpanan browser.</p></div><span class="zx-module-icon"><i class="fa-solid fa-hard-drive"></i></span></div>
+                <div class="zx-module-grid"><div class="zx-metric"><strong id="zxStorageSongs">0</strong><span>File offline</span></div><div class="zx-metric"><strong id="zxStorageBytes">0 MB</strong><span>Ukuran tersimpan</span></div></div>
+                <div class="zx-actions"><button class="zx-btn secondary" id="zxStorageRefresh" type="button">Perbarui info storage</button><button class="zx-btn secondary" id="zxStorageOpenOffline" type="button">Buka koleksi offline</button></div>
+                <p class="zx-note">Storage Manager tidak menghapus data otomatis. Penghapusan lagu tetap dilakukan dari halaman Offline dengan konfirmasi.</p>
+            </section>
+        </section>
+
         <section class="settings-card glass" aria-label="Tentang ZXmusic">
             <div class="settings-row"><div class="settings-info"><strong><i class="fa-solid fa-circle-info"></i> Tentang</strong><span>ZXmusic Digital • zonXiterHub Music</span></div></div>
         </section>
@@ -3164,6 +3311,13 @@ body { transition: background-color .2s ease, color .2s ease; }
 
 </div>
 
+
+<div class="zx-mini-player" id="zxMiniPlayer" aria-label="Mini Player">
+    <img id="zxMiniCover" src="" alt="Cover lagu aktif">
+    <div class="zx-mini-info"><strong id="zxMiniTitle">Belum ada lagu</strong><span id="zxMiniArtist">ZXmusic Mini Player</span></div>
+    <button id="zxMiniOpen" type="button" title="Buka Player"><i class="fa-solid fa-up-right-from-square"></i></button>
+    <button id="zxMiniToggle" type="button" title="Putar atau jeda"><i class="fa-solid fa-play"></i></button>
+</div>
 
 <!-- =========================
      AUDIO
@@ -5669,6 +5823,226 @@ updatePlayerCenterVolume();
 console.log(
     "zonXiter Music • Liquid Glass + Video Banner + History initialized."
 );
+
+
+
+/* =========================================================
+   ZXmusic Phase 3 — Smart Features Runtime
+   Additive implementation: legacy player/theme/storage keys remain untouched.
+========================================================= */
+(() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const KEYS = {
+        favorites: 'zxmusic_favorites_v1', playlists: 'zxmusic_playlists_v1',
+        stats: 'zxmusic_stats_v1', lyrics: 'zxmusic_lyrics_v1',
+        options: 'zxmusic_smart_options_v1', position: 'zxmusic_last_position_v1', eq: 'zxmusic_eq_profile_v1'
+    };
+    const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v ?? fallback; } catch { return fallback; } };
+    const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { console.warn('ZXmusic storage:', e); showToast('Penyimpanan browser penuh atau tidak tersedia.'); return false; } };
+    const safeText = v => String(v ?? '').replace(/[<>]/g, '');
+    let favorites = read(KEYS.favorites, []);
+    let customPlaylists = read(KEYS.playlists, []);
+    let stats = read(KEYS.stats, {plays:0, seconds:0, tracks:{}, days:{}});
+    let lyricsMap = read(KEYS.lyrics, {});
+    let options = read(KEYS.options, {autoNext:true, remember:true});
+    let timerDeadline = 0, timerInterval = null, timerEndTrack = false;
+    let statsLastTime = 0, statsTrackIdentity = '';
+    let currentLyrics = [], lyricsOffset = 0;
+    let localUrls = [];
+    let miniReady = false;
+    const identity = item => item ? String(item.id || item.videoId || item.mp3 || `${item.title || ''}::${item.author || ''}`) : '';
+    const activeItem = () => (typeof playlist !== 'undefined' && currentIndex >= 0 && playlist[currentIndex]) ? playlist[currentIndex] : null;
+    const saveOptions = () => write(KEYS.options, options);
+    const fmt = sec => { sec = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
+
+    function renderFavorites() {
+        const host = $('zxFavoriteList'); if (!host) return;
+        $('zxStatFavorites').textContent = favorites.length;
+        host.innerHTML = '';
+        if (!favorites.length) { host.innerHTML = '<div class="zx-empty">Belum ada lagu favorit.</div>'; return; }
+        favorites.forEach((item, i) => {
+            const row = document.createElement('div'); row.className = 'zx-list-row';
+            row.innerHTML = `<img src="${escapeHTML(item.thumbnail || '')}" alt=""><div class="zx-list-info"><strong>${escapeHTML(item.title || 'Unknown Title')}</strong><small>${escapeHTML(item.author || 'Unknown Artist')}</small></div><button class="zx-btn secondary" type="button" data-play="${i}">Putar</button><button class="zx-btn secondary" type="button" data-remove="${i}" aria-label="Hapus favorit">×</button>`;
+            row.querySelector('[data-play]').addEventListener('click', () => playSmartItem(item));
+            row.querySelector('[data-remove]').addEventListener('click', () => { favorites.splice(i,1); write(KEYS.favorites,favorites); renderFavorites(); });
+            host.appendChild(row);
+        });
+    }
+    function addFavorite(item) {
+        if (!item) { showToast('Pilih lagu terlebih dahulu.'); return; }
+        const id = identity(item);
+        if (favorites.some(x => identity(x) === id)) { showToast('Lagu sudah ada di Favorite.'); return; }
+        favorites.unshift({id:item.id || item.videoId || '', title:item.title || 'Unknown Title', author:item.author || 'Unknown Artist', thumbnail:item.thumbnail || '', mp3:item.mp3 || '', url:item.url || '', duration_timestamp:item.duration_timestamp || ''});
+        write(KEYS.favorites,favorites); renderFavorites(); showToast('Ditambahkan ke Favorite ♥');
+    }
+    function renderPlaylists() {
+        const host = $('zxPlaylistList'); if (!host) return;
+        $('zxStatPlaylists').textContent = customPlaylists.length;
+        host.innerHTML = '';
+        if (!customPlaylists.length) { host.innerHTML = '<div class="zx-empty">Belum ada playlist kustom.</div>'; return; }
+        customPlaylists.forEach((pl, i) => {
+            const row = document.createElement('div'); row.className = 'zx-list-row';
+            row.innerHTML = `<div class="zx-list-info"><strong>${escapeHTML(pl.name)}</strong><small>${(pl.songs || []).length} lagu</small></div><button class="zx-btn secondary" type="button" data-play="${i}">Putar</button><button class="zx-btn secondary" type="button" data-add="${i}">+ Lagu aktif</button><button class="zx-btn secondary" type="button" data-rename="${i}">Ubah nama</button><button class="zx-btn secondary" type="button" data-delete="${i}">Hapus</button>`;
+            row.querySelector('[data-play]').addEventListener('click', () => { const songs = pl.songs || []; if (!songs.length) return showToast('Playlist ini masih kosong.'); playlist = [...songs]; currentIndex = -1; playSong(0); });
+            row.querySelector('[data-add]').addEventListener('click', () => { const item=activeItem(); if(!item) return showToast('Putar lagu dahulu.'); if(!pl.songs.some(x=>identity(x)===identity(item))) pl.songs.push({...item}); write(KEYS.playlists,customPlaylists); renderPlaylists(); showToast('Lagu ditambahkan ke playlist.'); });
+            row.querySelector('[data-rename]').addEventListener('click', () => { const name=prompt('Nama playlist baru:',pl.name); if(name && name.trim()){pl.name=name.trim().slice(0,48);write(KEYS.playlists,customPlaylists);renderPlaylists();} });
+            row.querySelector('[data-delete]').addEventListener('click', () => { if(confirm(`Hapus playlist “${pl.name}”?`)){customPlaylists.splice(i,1);write(KEYS.playlists,customPlaylists);renderPlaylists();} });
+            host.appendChild(row);
+        });
+    }
+    function playSmartItem(item) {
+        if (!item) return;
+        playlist = [item]; currentIndex = -1;
+        if (!item.mp3 && item.id) { playSong(0); return; }
+        playSong(0);
+    }
+    $('zxFavoriteCurrent')?.addEventListener('click', () => addFavorite(activeItem()));
+    $('zxCreatePlaylist')?.addEventListener('click', () => {
+        const input=$('zxPlaylistName'), name=(input.value||'').trim(); if(!name) return showToast('Masukkan nama playlist.');
+        if(customPlaylists.some(p=>p.name.toLowerCase()===name.toLowerCase())) return showToast('Nama playlist sudah digunakan.');
+        customPlaylists.push({id:`pl_${Date.now()}`,name:name.slice(0,48),songs:[]}); input.value=''; write(KEYS.playlists,customPlaylists);renderPlaylists();showToast('Playlist berhasil dibuat.');
+    });
+    $('zxAddCurrentToPlaylist')?.addEventListener('click', () => {
+        const item=activeItem(); if(!item) return showToast('Putar lagu dahulu.'); if(!customPlaylists.length) return showToast('Buat playlist terlebih dahulu.');
+        const names=customPlaylists.map((p,i)=>`${i+1}. ${p.name}`).join('\n'); const pick=Number(prompt(`Pilih playlist dengan nomor:\n${names}`))-1;
+        if(!Number.isInteger(pick)||!customPlaylists[pick]) return;
+        if(!customPlaylists[pick].songs.some(x=>identity(x)===identity(item))) customPlaylists[pick].songs.push({...item});
+        write(KEYS.playlists,customPlaylists);renderPlaylists();showToast('Lagu ditambahkan ke playlist.');
+    });
+
+    // Import/export user-owned playlist metadata. No remote downloads are triggered.
+    $('zxExportLibrary')?.addEventListener('click', () => {
+        const payload={format:'zxmusic-playlists-v1',exportedAt:new Date().toISOString(),playlists:customPlaylists,favorites};
+        const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+        a.href=url;a.download='zxmusic-library.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
+    $('zxImportLibraryBtn')?.addEventListener('click', ()=>$('zxImportLibraryFile')?.click());
+    $('zxImportLibraryFile')?.addEventListener('change', async e => {
+        const file=e.target.files?.[0]; if(!file)return;
+        try { const data=JSON.parse(await file.text()); if(!Array.isArray(data.playlists)||!Array.isArray(data.favorites)) throw new Error('Format JSON tidak sesuai.');
+            const existing=new Set(customPlaylists.map(p=>p.id)); data.playlists.forEach(p=>{if(p&&typeof p.name==='string'&&!existing.has(p.id))customPlaylists.push({id:p.id||`pl_${Date.now()}_${Math.random()}`,name:p.name.slice(0,48),songs:Array.isArray(p.songs)?p.songs:[]});});
+            const favIds=new Set(favorites.map(identity)); data.favorites.forEach(f=>{if(f&& !favIds.has(identity(f)))favorites.push(f);});
+            write(KEYS.playlists,customPlaylists);write(KEYS.favorites,favorites);renderPlaylists();renderFavorites();showToast('Library berhasil diimpor.');
+        } catch(err){showToast(err.message||'Import gagal.');} finally{e.target.value='';}
+    });
+
+    $('zxHistoryFilter')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#historyList > *').forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);});});
+
+    // Local scanner: explicit user-picked files; persist selected blobs into the existing offline DB.
+    $('zxLocalFiles')?.addEventListener('change', async e => {
+        const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('audio/') || /\.(mp3|m4a|ogg|wav|aac|flac)$/i.test(f.name));
+        const host=$('zxLocalFileList');host.innerHTML='';
+        if(!files.length){host.innerHTML='<div class="zx-empty">Tidak ada file audio yang dipilih.</div>';return;}
+        for(const file of files){
+            const id=`local_${file.size}_${file.lastModified}_${safeDownloadName(file.name)}`;
+            const item={id,title:file.name.replace(/\.[^.]+$/,''),author:'File lokal',thumbnail:'',mp3:'',duration_timestamp:'File perangkat'};
+            const row=document.createElement('div');row.className='zx-list-row';row.innerHTML=`<div class="zx-list-info"><strong>${escapeHTML(file.name)}</strong><small>${formatBytes(file.size)} • file lokal</small></div><button class="zx-btn" type="button">Simpan & Putar</button>`;
+            row.querySelector('button').addEventListener('click',async()=>{
+                try { await saveOfflineSong(item,file,{id,format:file.name.split('.').pop()||'audio'}); const saved=await offlineDBRequest('readonly','getAll'); const found=saved.find(x=>x.id===id); if(!found)throw new Error('File tidak ditemukan setelah disimpan.');
+                    if(offlineObjectUrls.has(id))URL.revokeObjectURL(offlineObjectUrls.get(id)); const url=URL.createObjectURL(found.blob);offlineObjectUrls.set(id,url);
+                    playlist=[{...item,mp3:url,offlineBlob:found.blob}];currentIndex=0;await playSong(0);showToast('File lokal tersimpan dan diputar.');
+                } catch(err){showToast(err.message||'Gagal menyimpan file lokal.');}
+            });host.appendChild(row);
+        }
+        showToast(`${files.length} file audio ditemukan.`);e.target.value='';
+    });
+
+    // Lyrics: LRC timestamps stored per track identity in a separate localStorage key.
+    function loadLyricsForActive(){
+        const item=activeItem(), key=identity(item);currentLyrics=key&&lyricsMap[key]?lyricsMap[key].lines:[];lyricsOffset=key&&lyricsMap[key]?Number(lyricsMap[key].offset)||0:0;renderLyrics();
+    }
+    function renderLyrics(active=-1){
+        const host=$('zxLyricsDisplay');if(!host)return;host.innerHTML='';
+        if(!currentLyrics.length){host.innerHTML='<div class="zx-empty">Lirik belum tersedia. Impor file .LRC untuk lagu yang sedang diputar.</div>';return;}
+        currentLyrics.forEach((line,i)=>{const div=document.createElement('div');div.className='zx-lyrics-line'+(i===active?' active':'');div.textContent=line.text;div.dataset.index=i;host.appendChild(div);if(i===active)div.scrollIntoView({block:'nearest',behavior:'smooth'});});
+    }
+    $('zxLyricsFile')?.addEventListener('change',async e=>{
+        const file=e.target.files?.[0],item=activeItem();if(!file)return;if(!item)return showToast('Putar lagu sebelum mengimpor lirik.');
+        try{const text=await file.text(),lines=[];for(const raw of text.split(/\r?\n/)){const match=raw.match(/\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\](.*)/);if(match){const frac=Number(`0.${(match[3]||'0').padEnd(2,'0')}`);lines.push({time:Number(match[1])*60+Number(match[2])+frac,text:match[4].trim()});}}
+            if(!lines.length)throw new Error('Timestamp LRC tidak ditemukan.');lines.sort((a,b)=>a.time-b.time);const key=identity(item);lyricsMap[key]={lines,offset:0};write(KEYS.lyrics,lyricsMap);loadLyricsForActive();showToast(`${lines.length} baris lirik dimuat.`);
+        }catch(err){showToast(err.message||'Lirik gagal dibaca.');}finally{e.target.value='';}
+    });
+    function changeLyricsOffset(delta){const item=activeItem(),key=identity(item);if(!key||!lyricsMap[key])return;lyricsMap[key].offset=(Number(lyricsMap[key].offset)||0)+delta;write(KEYS.lyrics,lyricsMap);loadLyricsForActive();}
+    $('zxLyricsOffsetMinus')?.addEventListener('click',()=>changeLyricsOffset(-.5));$('zxLyricsOffsetPlus')?.addEventListener('click',()=>changeLyricsOffset(.5));
+    $('zxLyricsClear')?.addEventListener('click',()=>{const key=identity(activeItem());if(key&&lyricsMap[key]){delete lyricsMap[key];write(KEYS.lyrics,lyricsMap);currentLyrics=[];renderLyrics();}});
+    function syncLyrics(){if(!currentLyrics.length||!audio.duration)return;const t=audio.currentTime-lyricsOffset;let active=-1;for(let i=0;i<currentLyrics.length;i++){if(currentLyrics[i].time<=t)active=i;else break;}const old=$('zxLyricsDisplay')?.querySelector('.active');if(old&&Number(old.dataset.index)===active)return;renderLyrics(active);}
+
+    // Sleep timer. This is page-lifetime timing; no false claim of OS background guarantees.
+    function cancelTimer(){clearInterval(timerInterval);timerInterval=null;timerDeadline=0;timerEndTrack=false;$('zxTimerDisplay').textContent='OFF';}
+    function startTimer(minutes){cancelTimer();timerDeadline=Date.now()+minutes*60000;$('zxTimerDisplay').textContent=fmt(minutes*60);timerInterval=setInterval(()=>{const left=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));$('zxTimerDisplay').textContent=fmt(left);if(left<=0){cancelTimer();audio.pause();showToast('Sleep Timer selesai. Musik dijeda.');}},500);showToast(`Sleep Timer ${minutes} menit aktif.`);}
+    document.querySelectorAll('.zx-timer-preset').forEach(b=>b.addEventListener('click',()=>startTimer(Number(b.dataset.minutes))));
+    $('zxTimerCancel')?.addEventListener('click',()=>{cancelTimer();showToast('Sleep Timer dibatalkan.');});
+    $('zxTimerEndTrack')?.addEventListener('click',()=>{cancelTimer();timerEndTrack=true;$('zxTimerDisplay').textContent='AKHIR LAGU';showToast('Musik akan berhenti setelah lagu selesai.');});
+
+    // Playback settings and non-destructive resume position.
+    $('zxPlaybackSpeed').value=String(audio.playbackRate||1);
+    $('zxPlaybackSpeed')?.addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)||1;showToast(`Kecepatan ${audio.playbackRate}×`);});
+    $('zxAutoNext').checked=options.autoNext!==false;$('zxRememberPosition').checked=options.remember!==false;
+    $('zxAutoNext')?.addEventListener('change',e=>{options.autoNext=e.target.checked;saveOptions();});
+    $('zxRememberPosition')?.addEventListener('change',e=>{options.remember=e.target.checked;saveOptions();});
+    audio.addEventListener('loadedmetadata',()=>{if(!options.remember)return;const saved=read(KEYS.position,null),item=activeItem();if(saved&&item&&saved.id===identity(item)&&Number.isFinite(saved.time)&&saved.time>5&&saved.time<audio.duration-3){audio.currentTime=saved.time;}});
+    audio.addEventListener('timeupdate',()=>{if(options.remember){const item=activeItem();if(item)write(KEYS.position,{id:identity(item),time:audio.currentTime,updatedAt:Date.now()});}syncLyrics();});
+    audio.addEventListener('ended',()=>{if(timerEndTrack){timerEndTrack=false;$('zxTimerDisplay').textContent='OFF';audio.pause();showToast('Sleep Timer: lagu selesai.');}});
+
+    // Listening statistics: count a track on play, accrue seconds only while actually playing.
+    function persistStats(){write(KEYS.stats,stats);renderStats();}
+    function renderStats(){
+        $('zxStatPlays').textContent=stats.plays||0;$('zxStatTime').textContent=`${Math.floor((stats.seconds||0)/60)}m`;
+        const top=$('zxTopTracks');top.innerHTML='';const ranked=Object.values(stats.tracks||{}).sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,5);
+        if(!ranked.length)top.innerHTML='<div class="zx-empty">Belum ada statistik pemutaran.</div>';else ranked.forEach(t=>{const row=document.createElement('div');row.className='zx-list-row';row.innerHTML=`<div class="zx-list-info"><strong>${escapeHTML(t.title)}</strong><small>${escapeHTML(t.artist)} • ${t.plays} kali</small></div>`;top.appendChild(row);});
+        const weekly=$('zxWeeklyStats');weekly.innerHTML='';let any=false;for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10),v=stats.days?.[key]||0;any ||= v>0;const row=document.createElement('div');row.className='zx-list-row';row.innerHTML=`<div class="zx-list-info"><strong>${d.toLocaleDateString('id-ID',{weekday:'short',day:'2-digit',month:'short'})}</strong><small>${Math.floor(v/60)} menit didengarkan</small></div>`;weekly.appendChild(row);}if(!any)weekly.innerHTML='<div class="zx-empty">Belum ada data mingguan.</div>';
+    }
+    audio.addEventListener('play',()=>{const item=activeItem();if(!item)return;const id=identity(item);if(id!==statsTrackIdentity){statsTrackIdentity=id;stats.plays=(stats.plays||0)+1;stats.tracks=stats.tracks||{};stats.tracks[id]=stats.tracks[id]||{title:item.title||'Unknown',artist:item.author||'Unknown',plays:0};stats.tracks[id].plays++;persistStats();}statsLastTime=Date.now();updateMini();});
+    audio.addEventListener('pause',()=>{statsLastTime=0;updateMini();});
+    audio.addEventListener('timeupdate',()=>{if(audio.paused)return;const now=Date.now();if(statsLastTime){const delta=Math.min(3,Math.max(0,(now-statsLastTime)/1000));if(delta>0){stats.seconds=(stats.seconds||0)+delta;const day=new Date().toISOString().slice(0,10);stats.days=stats.days||{};stats.days[day]=(stats.days[day]||0)+delta;}}statsLastTime=now;renderStats();});
+    $('zxResetStats')?.addEventListener('click',()=>{if(confirm('Reset seluruh statistik mendengarkan?')){stats={plays:0,seconds:0,tracks:{},days:{}};statsTrackIdentity='';persistStats();showToast('Statistik direset.');}});
+    $('zxRefreshStats')?.addEventListener('click',renderStats);
+
+    // Mini player mirrors the existing single audio element.
+    function updateMini(){const item=activeItem();if(!item)return;$('zxMiniPlayer').classList.add('visible');$('zxMiniCover').src=item.thumbnail||'';$('zxMiniTitle').textContent=item.title||'Unknown Title';$('zxMiniArtist').textContent=item.author||'Unknown Artist';$('zxMiniToggle').innerHTML=audio.paused?'<i class="fa-solid fa-play"></i>':'<i class="fa-solid fa-pause"></i>';miniReady=true;}
+    $('zxMiniToggle')?.addEventListener('click',()=>togglePlayback());$('zxMiniOpen')?.addEventListener('click',()=>showPage('player'));
+
+    // Theme HUD preview is isolated; applying is explicit and uses the original theme engine.
+    function initThemePreview(){const select=$('zxThemePreviewSelect');if(!select||typeof themes==='undefined')return;select.innerHTML=themes.map(t=>`<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');select.value=document.documentElement.dataset.zxTheme||'retro-pop';updateThemePreview();}
+    function updateThemePreview(){if(typeof themes==='undefined')return;const t=themes.find(x=>x.id===$('zxThemePreviewSelect').value)||themes[0];$('zxThemeSwatch').style.setProperty('--sw1',t.preview[0]);$('zxThemeSwatch').style.setProperty('--sw2',t.preview[1]);$('zxThemeSwatch').style.setProperty('--sw3',t.preview[2]);$('zxThemePreviewName').textContent=t.name;$('zxThemePreviewDescription').textContent=t.description;}
+    $('zxThemePreviewSelect')?.addEventListener('change',updateThemePreview);
+    $('zxThemeApply')?.addEventListener('click',()=>{if(typeof applyTheme==='function'){applyTheme($('zxThemePreviewSelect').value,true);}});
+
+    // Storage overview reads the same legacy IndexedDB store; it never clears data.
+    async function refreshStorage(){try{const songs=await offlineDBRequest('readonly','getAll');const bytes=songs.reduce((n,x)=>n+(x.size||x.blob?.size||0),0);$('zxStorageSongs').textContent=songs.length;$('zxStorageBytes').textContent=formatBytes(bytes);}catch(e){$('zxStorageSongs').textContent='—';$('zxStorageBytes').textContent='Tidak tersedia';}}
+    $('zxStorageRefresh')?.addEventListener('click',refreshStorage);$('zxStorageOpenOffline')?.addEventListener('click',()=>showPage('offline'));
+
+    // Lightweight playback-state visualizer (not a frequency analyzer); idle state draws once.
+    const canvas=$('zxVisualizer'),ctx=canvas?.getContext('2d');let visualFrame=0,visualizerRunning=false;
+    function drawVisualizer(){if(!ctx||!canvas)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const playing=!audio.paused&&!audio.ended;const bars=42,gap=5,bw=(w-gap*(bars-1))/bars;for(let i=0;i<bars;i++){const wave=playing?(0.18+Math.abs(Math.sin((Date.now()/180)+(i*.46)))*.72):.06;const bh=Math.max(4,wave*h*.82);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#22d3ee';ctx.globalAlpha=playing?.88:.28;ctx.fillRect(i*(bw+gap),h-bh,bw,bh);}ctx.globalAlpha=1;if(playing){visualFrame=requestAnimationFrame(drawVisualizer);}else{visualizerRunning=false;visualFrame=0;}}
+    function startVisualizer(){if(!visualizerRunning&&ctx){visualizerRunning=true;drawVisualizer();}}
+    function stopVisualizer(){if(visualFrame)cancelAnimationFrame(visualFrame);visualizerRunning=false;visualFrame=0;drawVisualizer();}
+    if(ctx)drawVisualizer();audio.addEventListener('play',startVisualizer);audio.addEventListener('pause',stopVisualizer);
+
+    // EQ profile controls persist user preferences. True DSP is not attached to remote streams:
+    // MediaElementAudioSource can silence cross-origin audio when the API omits CORS headers.
+    const eqState=read(KEYS.eq,{bass:0,mid:0,treble:0});
+    [['Bass','zxEqBass','zxEqBassValue'],['Mid','zxEqMid','zxEqMidValue'],['Treble','zxEqTreble','zxEqTrebleValue']].forEach(([name,id,out])=>{const el=$(id);if(!el)return;el.value=String(eqState[name.toLowerCase()]||0);$(out).textContent=`${el.value} dB`;el.addEventListener('input',()=>{eqState[name.toLowerCase()]=Number(el.value);$(out).textContent=`${el.value} dB`;write(KEYS.eq,eqState);$('zxFxStatus').textContent='Profil EQ tersimpan. Pengolahan DSP real-time untuk stream eksternal memerlukan izin CORS dari server audio; nilai profil tidak mengubah audio stream yang dibatasi browser.';});});
+    $('zxFxPreset')?.addEventListener('change',e=>{const v=e.target.value;const rates={normal:1,soft:.95,night:.9,speed:1.1};audio.playbackRate=rates[v]||1;$('zxPlaybackSpeed').value=String(audio.playbackRate);if(v==='normal'){['zxEqBass','zxEqMid','zxEqTreble'].forEach(id=>{if($(id))$(id).value=0;});}if(v==='soft'){if($('zxEqBass'))$('zxEqBass').value=1;if($('zxEqTreble'))$('zxEqTreble').value=-1;}if(v==='night'){if($('zxEqBass'))$('zxEqBass').value=-2;if($('zxEqTreble'))$('zxEqTreble').value=-3;}if(v==='speed'){if($('zxEqBass'))$('zxEqBass').value=2;if($('zxEqTreble'))$('zxEqTreble').value=2;}['Bass','Mid','Treble'].forEach(n=>{const el=$('zxEq'+n),out=$('zxEq'+n+'Value');if(el&&out){eqState[n.toLowerCase()]=Number(el.value);out.textContent=`${el.value} dB`;}});write(KEYS.eq,eqState);$('zxFxStatus').textContent=`Preset ${e.target.options[e.target.selectedIndex].text} tersimpan. DSP equalizer pada stream eksternal bergantung izin CORS server audio.`;showToast('Audio preset tersimpan.');});
+
+    // Capture phase intercepts the legacy ended handler without changing its source.
+    // Stay 1 Music keeps its original priority and replay behavior.
+    audio.addEventListener('ended',event=>{
+        if(stayOneMusic)return;
+        if(timerEndTrack){timerEndTrack=false;cancelTimer();audio.pause();showToast('Sleep Timer: lagu selesai.');event.stopImmediatePropagation();return;}
+        if(options.autoNext===false){audio.pause();showToast('Lagu selesai. Auto Play Next nonaktif.');event.stopImmediatePropagation();}
+    },true);
+
+    // Update the mini player and current lyrics when legacy playSong updates the track.
+    const legacyPlaySong=playSong;
+    playSong=async function(index){const result=await legacyPlaySong(index);setTimeout(()=>{updateMini();loadLyricsForActive();},0);return result;};
+
+    // Expose only a small, namespaced hook for safe navigation from the added workspace.
+    window.ZXmusicSmart={refresh:()=>{renderFavorites();renderPlaylists();renderStats();refreshStorage();initThemePreview();},addFavorite};
+    renderFavorites();renderPlaylists();renderStats();refreshStorage();initThemePreview();
+    console.info('ZXmusic Phase 3 Smart Features initialized.');
+})();
 
 </script>
 
