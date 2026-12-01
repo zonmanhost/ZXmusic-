@@ -3530,20 +3530,12 @@ body { transition: background-color .2s ease, color .2s ease; }
 
 
 /* =========================
-   API CONFIG
+   API CONFIG — FAA SEARCH + YTPLAY
 ========================= */
 
-// Pencarian memakai beberapa instance Invidious resmi-terdaftar sebagai fallback.
-// Jika satu instance memblokir request / sedang offline, coba instance berikutnya.
-const SEARCH_API_BASES = [
-    "https://inv.nadeko.net",
-    "https://invidious.nerdvpn.de",
-    "https://yt.chocolatemoo53.com",
-    "https://invidious.tiekoetter.com"
-];
-
-const DOWNLOAD_API_URL =
-    "https://v2.api-varhad.my.id/download/ytmp3?url=";
+const FAA_YOUTUBE_SEARCH_API = "https://api-faa.my.id/faa/youtube?q=";
+const FAA_YTPLAY_API = "https://api-faa.my.id/faa/ytplay?query=";
+const ZX_SEARCH_LIMIT = 20;
 
 function formatSearchDuration(seconds) {
     const value = Number(seconds);
@@ -3553,90 +3545,212 @@ function formatSearchDuration(seconds) {
     return `${minutes}:${remainder}`;
 }
 
-async function searchWithFallback(query) {
-    const errors = [];
-
-    for (const base of SEARCH_API_BASES) {
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-            let response;
-            try {
-                const url = `${base}/api/v1/search?q=${encodeURIComponent(query)}&type=video&page=1`;
-                response = await fetch(url, {
-                    method: "GET",
-                    mode: "cors",
-                    headers: { "Accept": "application/json" },
-                    signal: controller.signal
-                });
-            } finally {
-                clearTimeout(timeoutId);
-            }
-
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-            const payload = await response.json();
-            if (!Array.isArray(payload)) {
-                throw new Error("Format respons pencarian tidak sesuai");
-            }
-
-            const items = payload
-                .filter(entry => entry && entry.videoId && entry.type !== "channel")
-                .map(entry => {
-                    const thumbs = Array.isArray(entry.videoThumbnails)
-                        ? entry.videoThumbnails : [];
-                    const preferredThumb = thumbs.find(t => /maxres|high|medium/i.test(t.quality || ""))
-                        || thumbs[thumbs.length - 1];
-
-                    return {
-                        id: String(entry.videoId),
-                        videoId: String(entry.videoId),
-                        url: `https://www.youtube.com/watch?v=${encodeURIComponent(entry.videoId)}`,
-                        title: entry.title || "Judul tidak tersedia",
-                        author: entry.author || "Artis tidak diketahui",
-                        thumbnail: preferredThumb?.url || "",
-                        duration: Number(entry.lengthSeconds) || 0,
-                        duration_timestamp: formatSearchDuration(entry.lengthSeconds),
-                        sourceApi: base,
-                        mp3: ""
-                    };
-                });
-
-            if (!items.length) throw new Error("Tidak ada hasil video");
-            return items;
-        } catch (error) {
-            errors.push(`${base}: ${error?.message || "gagal"}`);
-            console.warn("Search API gagal:", base, error);
-        }
-    }
-
-    throw new Error("Semua server pencarian gagal. " + errors.join(" | "));
+function getYouTubeId(url) {
+    try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtu.be")) return parsed.pathname.slice(1);
+        return parsed.searchParams.get("v") || "";
+    } catch { return ""; }
 }
 
-async function resolveVarhadDownload(item) {
-    const videoId = String(item?.id || item?.videoId || "").trim();
-    const videoUrl = String(item?.url || item?.videoUrl || item?.webpage_url || "").trim()
-        || (videoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}` : "");
+async function searchFaaYoutube(query) {
+    const cleanQuery = String(query || "").trim();
+    if (!cleanQuery) throw new Error("Kata kunci pencarian kosong.");
 
-    if (!videoUrl) {
-        throw new Error("ID atau URL video YouTube tidak tersedia dari hasil pencarian.");
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+    let response;
+    try {
+        response = await fetch(FAA_YOUTUBE_SEARCH_API + encodeURIComponent(cleanQuery), {
+            method: "GET",
+            mode: "cors",
+            headers: { "Accept": "application/json" },
+            signal: controller.signal,
+            cache: "no-store"
+        });
+    } catch (error) {
+        if (error?.name === "AbortError") throw new Error("Pencarian FAA tidak merespons dalam 20 detik.");
+        throw new Error("Gagal menghubungi API pencarian FAA. Periksa jaringan, server, atau izin CORS.");
+    } finally {
+        clearTimeout(timeoutId);
     }
 
-    const response = await fetch(DOWNLOAD_API_URL + encodeURIComponent(videoUrl));
-    if (!response.ok) throw new Error("Download API HTTP " + response.status);
+    if (!response.ok) throw new Error(`API pencarian FAA HTTP ${response.status}`);
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error("Respons pencarian FAA bukan JSON yang valid."); }
 
-    const data = await response.json();
-    if (!data?.status || !data?.result?.download) {
-        throw new Error("API Varhad tidak mengembalikan link download.");
+    if (!data?.status || !Array.isArray(data?.result)) {
+        throw new Error(data?.message || "Format hasil pencarian FAA tidak sesuai.");
     }
+
+    const seen = new Set();
+    return data.result.slice(0, ZX_SEARCH_LIMIT).reduce((items, source) => {
+        if (!source || !source.title || !source.link) return items;
+        const videoUrl = String(source.link).trim();
+        const videoId = getYouTubeId(videoUrl);
+        const identity = videoId || videoUrl;
+        if (!identity || seen.has(identity)) return items;
+        seen.add(identity);
+
+        items.push({
+            id: videoId || identity,
+            videoId,
+            url: videoUrl,
+            title: String(source.title),
+            author: String(source.channel || "Artis tidak diketahui"),
+            thumbnail: String(source.imageUrl || ""),
+            duration: 0,
+            duration_timestamp: String(source.duration || "Durasi tidak diketahui"),
+            views: Number(source.views) || 0,
+            published: source.published || "",
+            sourceApi: "FAA YouTube Search",
+            mp3: ""
+        });
+        return items;
+    }, []);
+}
+
+async function fetchFaaResult(query) {
+    const cleanQuery = String(query || "").trim();
+    if (!cleanQuery) throw new Error("Kata kunci pencarian kosong.");
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+    let response;
+    try {
+        response = await fetch(FAA_YTPLAY_API + encodeURIComponent(cleanQuery), {
+            method: "GET",
+            mode: "cors",
+            headers: { "Accept": "application/json" },
+            signal: controller.signal,
+            cache: "no-store"
+        });
+    } catch (error) {
+        if (error?.name === "AbortError") throw new Error("API FAA tidak merespons dalam 20 detik.");
+        throw new Error("Gagal menghubungi API FAA. Periksa server, jaringan, atau izin CORS API.");
+    } finally {
+        clearTimeout(timeoutId);
+    }
+
+    if (!response.ok) throw new Error(`API FAA HTTP ${response.status}`);
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error("Respons API FAA bukan JSON yang valid."); }
+
+    if (!data?.status || !data?.result) {
+        throw new Error(data?.message || "API FAA tidak menemukan hasil lagu.");
+    }
+    return data.result;
+}
+
+function normalizeFaaResult(result) {
+    // API dapat mengembalikan objek result langsung atau membungkusnya lagi.
+    const source = result?.result && typeof result.result === "object" ? result.result : (result || {});
+    const videoUrl = String(source.url || source.videoUrl || source.link || "").trim();
+    const rawAudio = source.mp3 || source.audio || source.download || source.audioUrl || source.downloadUrl || "";
+    const audioUrl = String(typeof rawAudio === "object" ? (rawAudio.url || rawAudio.link || rawAudio.download || "") : rawAudio).trim();
+    if (!audioUrl) throw new Error("API FAA tidak memberikan URL MP3.");
+    let parsedAudio;
+    try { parsedAudio = new URL(audioUrl); }
+    catch { throw new Error("URL MP3 dari API FAA tidak valid."); }
+    if (!/^https?:$/.test(parsedAudio.protocol)) throw new Error("Protokol audio tidak didukung.");
+
+    let parsedVideo = "";
+    if (videoUrl) {
+        try { parsedVideo = new URL(videoUrl).href; } catch { /* URL video opsional */ }
+    }
+    const id = getYouTubeId(parsedVideo);
+    const duration = Number(source.duration) || 0;
 
     return {
-        url: data.result.download,
-        title: data.result.title || item.title || "ZXmusic-song",
-        format: data.result.format || "mp3",
-        id: data.result.id || videoId
+        id: id || parsedVideo || `${Date.now()}`,
+        videoId: id,
+        url: parsedVideo,
+        title: source.title || "Judul tidak tersedia",
+        author: source.author || source.channel || "Artis tidak diketahui",
+        thumbnail: source.thumbnail || source.imageUrl || "",
+        duration,
+        duration_timestamp: source.duration_timestamp || formatSearchDuration(duration),
+        views: Number(source.views) || 0,
+        published: source.published || "",
+        sourceApi: "FAA YTPlay",
+        mp3: parsedAudio.href
     };
+}
+
+async function searchWithFaa(query) {
+    const items = await searchFaaYoutube(query);
+    if (!items.length) throw new Error("API FAA tidak mengembalikan hasil lagu.");
+    return items;
+}
+
+async function resolveFaaAudio(item) {
+    // Jika audio sudah tersimpan, tidak perlu meminta API lagi.
+    if (item?.mp3 && /^https?:\/\//i.test(String(item.mp3))) {
+        return { url: item.mp3, title: item.title || "ZXmusic-song", format: "mp3", id: item.id || item.videoId || "" };
+    }
+
+    // Prioritaskan URL video dari hasil pencarian agar API mengambil lagu yang tepat.
+    // Jika endpoint hanya menerima kata kunci, lanjutkan dengan judul + channel lalu judul.
+    const title = String(item?.title || "").trim();
+    const author = String(item?.author || "").trim();
+    const candidates = [...new Set([
+        String(item?.url || "").trim(),
+        [title, author].filter(Boolean).join(" ").trim(),
+        title
+    ].filter(Boolean))];
+    if (!candidates.length) throw new Error("Judul atau URL lagu tidak tersedia untuk mencari audio.");
+
+    const errors = [];
+    for (const query of candidates) {
+        try {
+            const result = await fetchFaaResult(query);
+            const normalized = normalizeFaaResult(result);
+            return {
+                url: normalized.mp3,
+                title: normalized.title || title || "ZXmusic-song",
+                format: "mp3",
+                id: normalized.id || item?.id || item?.videoId || ""
+            };
+        } catch (error) {
+            errors.push(error?.message || "Respons API tidak valid");
+            // Kegagalan jaringan/CORS tidak akan membaik dengan query alternatif.
+            if (/menghubungi API|HTTP \d+|tidak merespons/i.test(error?.message || "")) {
+                if (/menghubungi API|tidak merespons/i.test(error.message || "")) break;
+            }
+        }
+    }
+    throw new Error("Gagal mendapatkan audio dari FAA. " + (errors[errors.length - 1] || "Coba lagu lain."));
+}
+
+function waitForAudioReady(timeoutMs = 25000) {
+    if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        let settled = false;
+        const clean = () => {
+            clearTimeout(timer);
+            audio.removeEventListener("canplay", onReady);
+            audio.removeEventListener("error", onError);
+            audio.removeEventListener("abort", onAbort);
+        };
+        const finish = (fn, value) => {
+            if (settled) return;
+            settled = true; clean(); fn(value);
+        };
+        const onReady = () => finish(resolve);
+        const onError = () => {
+            const code = audio.error?.code;
+            const reason = ({2:"jaringan audio gagal",3:"format atau codec audio tidak didukung",4:"URL audio tidak dapat diputar"})[code] || "audio gagal dimuat";
+            finish(reject, new Error(`Gagal memuat audio: ${reason} (kode ${code || "?"}).`));
+        };
+        const onAbort = () => finish(reject, new Error("Pemuatan audio dibatalkan."));
+        const timer = setTimeout(() => finish(reject, new Error("Audio terlalu lama dimuat (25 detik). Coba lagu lain.")), timeoutMs);
+        audio.addEventListener("canplay", onReady, {once:true});
+        audio.addEventListener("error", onError, {once:true});
+        audio.addEventListener("abort", onAbort, {once:true});
+        if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) onReady();
+    });
 }
 
 
@@ -4001,6 +4115,8 @@ function saveHistory(item) {
     if (!item || !item.title) return;
 
     const normalized = {
+        id: item.id || item.videoId || "",
+        url: item.url || "",
         title: item.title || "Unknown Title",
         author: item.author || "Unknown Artist",
         thumbnail: item.thumbnail || "",
@@ -4143,15 +4259,14 @@ function saveQueue() {
 }
 
 function addToQueue(item) {
-    if (!item || !item.title || !item.mp3) {
-        showToast("Lagu tidak bisa dimasukkan ke antrean.");
+    if (!item || !item.title || (!item.mp3 && !item.url && !item.id)) {
+        showToast("Data lagu tidak lengkap untuk antrean.");
         return;
     }
 
-    const identity = item.mp3 || `${item.title}::${item.author || ""}`;
+    const identity = item.id || item.videoId || item.mp3 || item.url || `${item.title}::${item.author || ""}`;
     const exists = musicQueue.some(existing => {
-        const existingIdentity =
-            existing.mp3 || `${existing.title}::${existing.author || ""}`;
+        const existingIdentity = existing.id || existing.videoId || existing.mp3 || existing.url || `${existing.title}::${existing.author || ""}`;
         return existingIdentity === identity;
     });
 
@@ -4161,6 +4276,8 @@ function addToQueue(item) {
     }
 
     musicQueue.push({
+        id: item.id || item.videoId || "",
+        url: item.url || "",
         title: item.title || "Unknown Title",
         author: item.author || "Unknown Artist",
         thumbnail: item.thumbnail || "",
@@ -4235,7 +4352,7 @@ function renderQueue() {
         const isCurrent =
             playlist.length > 1 &&
             playlist[index] &&
-            playlist[index].mp3 === item.mp3 &&
+            (playlist[index].id || playlist[index].url || playlist[index].mp3) === (item.id || item.url || item.mp3) &&
             currentIndex === index;
 
         if (isCurrent) {
@@ -4439,7 +4556,7 @@ async function searchMusic() {
 
     try {
 
-        const items = await searchWithFallback(query);
+        const items = await searchWithFaa(query);
 
         playlist = items;
         currentIndex = -1;
@@ -4449,7 +4566,7 @@ async function searchMusic() {
 
         renderResults(playlist);
 
-        showToast(`${items.length} hasil ditemukan 🎵`);
+        showToast(`${items.length} hasil ditemukan (maks. ${ZX_SEARCH_LIMIT}) 🎵`);
 
 
     } catch (error) {
@@ -4477,8 +4594,8 @@ async function searchMusic() {
                 </strong>
 
                 <span>
-                    Semua server pencarian gagal diakses.
-                    Coba lagi beberapa saat atau ganti kata kunci.
+                    API pencarian FAA gagal diakses.
+                    Periksa koneksi atau coba lagi beberapa saat.
                 </span>
 
             </div>
@@ -4802,17 +4919,17 @@ async function downloadSong(item, button) {
     }
 
     try {
-        // Tahap 1: minta URL audio dari API Varhad.
-        showToast("Menghubungkan ke API download...");
+        // Tahap 1: gunakan URL MP3 dari API FAA YTPlay.
+        showToast("Menghubungkan ke API FAA...");
         try {
-            downloadMeta = await resolveVarhadDownload(item);
+            downloadMeta = await resolveFaaAudio(item);
             downloadUrl = downloadMeta.url;
         } catch (apiError) {
-            console.error("Varhad API request failed:", apiError);
+            console.error("FAA API request failed:", apiError);
             if (apiError instanceof TypeError || /fetch|network|cors/i.test(apiError.message || "")) {
-                throw new Error("API Varhad tidak dapat diakses dari browser (kemungkinan CORS, jaringan, atau server). Coba buka ZXmusic melalui HTTPS. Jika tetap gagal, diperlukan proxy backend.");
+                throw new Error("API FAA tidak dapat diakses dari browser (kemungkinan CORS, jaringan, atau server).");
             }
-            throw new Error("API Varhad gagal: " + (apiError.message || "respons tidak valid"));
+            throw new Error("API FAA gagal: " + (apiError.message || "respons tidak valid"));
         }
 
         const filename = safeDownloadName(downloadMeta.title || item.title) + "." +
@@ -4874,7 +4991,7 @@ async function downloadSong(item, button) {
     } finally {
         if (button) {
             button.disabled = false;
-            button.title = "Download melalui API Varhad";
+            button.title = "Download melalui API FAA";
             if (!button.classList.contains("is-done")) {
                 setTimeout(() => {
                     if (button.isConnected && !button.classList.contains("is-done")) {
@@ -4922,16 +5039,31 @@ async function playSong(index) {
         // Hasil pencarian menyediakan videoId, sedangkan audio di-resolve
         // melalui endpoint downloader yang telah dikonfigurasi.
         if (!audioUrl) {
-            const resolved = await resolveVarhadDownload(item);
+            const resolved = await resolveFaaAudio(item);
             audioUrl = resolved.url;
             item.mp3 = audioUrl;
             if (resolved.title) item.title = resolved.title;
         }
 
+        if (!/^https?:\/\//i.test(String(audioUrl))) {
+            throw new Error("Sumber audio tidak valid.");
+        }
+        audio.pause();
+        audio.removeAttribute("src");
         audio.src = audioUrl;
         audio.load();
 
-        await audio.play();
+        await waitForAudioReady();
+        try {
+            await audio.play();
+        } catch (playError) {
+            if (playError?.name === "NotAllowedError") {
+                showToast("Audio siap. Tekan Play sekali lagi untuk mulai memutar.");
+                updatePlayIcon();
+                return;
+            }
+            throw playError;
+        }
         updatePlayIcon();
         showToast("Memutar • " + (item.title || "Music"));
     } catch (error) {
